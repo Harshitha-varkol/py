@@ -1,0 +1,234 @@
+class person:
+    def __init__(self,name,age):
+        self.name=name
+        self.age=age
+    def display_details(self):
+        print(f"the name and the age of the person is {self.name} and {self.age}")
+object=person("harsh",22)
+object.display_details()
+
+
+class Person:
+    def _init_(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display_info(self):
+        print(f"Name: {self.name}, Age: {self.age}")
+
+# Child Class
+class Student(Person):
+    def _init_(self, name, age, student_id):
+        # Initialize attributes of the parent class
+        super()._init_(name, age)
+        # Add new attribute specific to Student class
+        self.student_id = student_id
+
+    def display_student_info(self):
+        self.display_info() 
+
+##example for class and objects
+1)
+class Car:
+    def __init__(self, make, model, year):
+        self.make = make
+        self.model = model
+        self.year = year
+
+    def drive(self):
+        print(f"The {self.year} {self.make} {self.model} is driving.")
+
+# Creating an object (instance) of the Car class
+my_car = Car("Toyota", "Camry", 2021)
+
+# Accessing the object's methods
+my_car.drive()
+
+2)
+class student:
+    def __init__(self,name,age,marks):
+        self.name=name
+        self.age=age
+        self.marks=marks
+    def display(self):
+        print(f"the name is {self.name} and the age is {self.age}")
+obj=student('harsh',22,80)
+obj.display()
+
+
+
+class father:
+    def __init__(self):
+        pass
+    def display(self):
+        print("this is a first method")
+class mother(father):
+    def __init__(self):
+        pass
+    def display1(self):
+        print("this is a second method")
+class child(mother):
+    def __init__(self):
+        print("this is a third method")
+obj=child()   
+obj.display()
+
+## single inheritence
+
+class person:
+    def __init__(self,name,age):
+        self.age=age
+        self.name=name
+    def display(self):
+        print(f"name:{self.name} and age:{self.age}")
+class student(person):
+    def __init__(self,name,age,grade):
+        super().__init__(name,age)
+        self.grade=grade
+    def display(self):
+        super().display()
+        print(f"grade:{self.grade}")
+obj=student("harsh",22,"A")
+obj.display()
+
+
+##method override
+class vehicle:
+    def start_engine(self):
+        print("engine starts")
+class car(vehicle):
+    def start_engine(self):
+        super().start_engine()
+        print("car engine started")
+obj=car()
+obj.start_engine()
+
+##Accessing the parent class methods
+class A:
+    def method1(self):
+        print("methods from class A")
+class B(A):
+    def method1(self):
+        print("methods from class B")
+        super().method1()
+obj=B()
+obj.method1()
+
+
+##multiple inheritance
+class person:
+    def details(self):
+        print("the name of the person is harshitha")
+class Employee: 
+    def salary(self):
+        print("the salary of the person is 10,000")
+class manager(person,Employee):
+    def department(self):
+        print("the department name is IT")
+        super().details()
+        super().salary()
+obj=manager()
+obj.department()
+
+
+
+class shape:
+    def area(self):
+        print("calculating area")
+class rectangle:
+    def __init__(self,length,breadth):
+        self.length=length
+        self.breadth=breadth
+    def display_area(self):    
+        print(f"the area of the rectangle {self.length}**{self.breadth}")
+class square(shape,rectangle):
+    def __init__(self,length,breadth,side):
+        super().__init__(length,breadth)
+        self.side=side
+    def display_area(self):   
+        print(f"the area of the square is ({self.area}*2)")
+        super().display_area()
+obj=square(10,6,7)
+obj.display_area()
+
+
+##polymorphism 
+class dog:
+    def __init__(self,name):
+        self.name=name
+    def speak(self):
+        return "dog says bark"
+class cat:
+    def __init__(self,name):
+        self.name=name
+    def speak(self):
+        return "cat say meow"
+obj1=dog("puppy")
+obj2=cat("kitten")
+print(obj1.speak())
+print(obj2.speak())
+
+
+
+##encapsulation
+class parent:
+    def __init__(self,a,b):
+        self.__a=a
+        self._b=b
+    def display_details(self):
+        pass
+class child(parent):
+    def display(self):
+        print(f"the value of b is {self._b}")
+        print(f"the value of a is {self.__a}")
+        
+obj=child(4,7)
+obj.display()
+
+
+
+
+class parent:
+    def __init__(self,a,b):
+        self.__a=a
+        self._b=b
+    def display_details(self):
+        pass
+class child(parent):
+    def display(self):
+        print(f"the value of b is {self._b}")
+        print(f"the value of a is {self.__a}")
+        
+obj=child(4,7)
+obj.display()        
+
+
+class student:
+    def __init__(self,age):
+        self.__age=age
+    def set_age(self,new_age):
+        if new_age>0:
+            self.__age+=new_age
+            print(f"the modyfied age is {self.__age}")
+        else:
+            print("age is invalid")
+obj=student(22)
+obj.set_age(6)
+if we enter the number less than 0 it could give age is inavalida as output
+
+
+class BankAccount:
+    def __init__(self,balance):
+        self.__balance=balance
+    def getter(self,amount):
+        if amount>0:
+            self.__balance+=amount
+        else:
+            print("the amount is invalid")
+    def setter(self):
+        print(f"the balance in the account is {self.__balance}")
+obj=BankAccount(500)
+obj.getter(500)
+obj.setter()
+
+##this could show invalid if we enter the negative balance
